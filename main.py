@@ -83,7 +83,7 @@ while True:
 
     elif choice == "10":
         os.system("clear")
-        register_failure_types(data["failure_types"])
+        view_failure_types(data["failure_types"])
         input("\nPress Enter to return to menu...")
 
     elif choice == "11":
@@ -93,7 +93,7 @@ while True:
 
     elif choice == "12":
         os.system("clear")
-        register_maintenance_records(data["maintenance_records"])
+        view_maintenance_records(data["maintenance_records"])
         input("\nPress Enter to return to menu...")
 
 
