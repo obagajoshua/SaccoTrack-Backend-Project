@@ -4,6 +4,7 @@ from vehicle import Vehicle
 from remittance import Remittance
 from persistence.json_storage import save_data
 from expense import Expense
+from failure_type import FailureType
 
 
 def register_sacco(data):
@@ -220,3 +221,45 @@ def view_expenses(expenses):
     for expense in expenses:
         print("------------------------")
         expense.display_details()
+
+def register_failure_type(data):
+    print("\n--- REGISTER FAILURE TYPE ---")
+
+    try:
+        name = input("Enter failure type: ").strip()
+        description = input("Enter description: ").strip()
+
+        if not name:
+            raise ValueError("Failure type cannot be empty.")
+
+        if not description:
+            raise ValueError("Description cannot be empty.")
+
+        # Prevent duplicate failure types
+        for failure in data["failure_types"]:
+            if failure.name.lower() == name.lower():
+                raise ValueError("This failure type already exists.")
+
+        failure_type = FailureType(name, description)
+
+        data["failure_types"].append(failure_type)
+        save_data(data)
+
+        print("\nFailure type registered successfully.")
+
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+
+
+def view_failure_types(failure_types):
+    print("\n--- REGISTERED FAILURE TYPES ---")
+
+    if not failure_types:
+        print("No failure types recorded.")
+        return
+
+    for failure in failure_types:
+        print("------------------------")
+        print(f"Failure: {failure.name}")
+        print(f"Description: {failure.description}")
+        print(f"Maintenance records: {len(failure.maintenance_records)}")
