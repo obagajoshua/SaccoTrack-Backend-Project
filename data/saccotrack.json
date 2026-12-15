@@ -11,6 +11,10 @@
         {
             "name": "Abea Sacco",
             "registration_number": "3741265815766%&^$#!@&$#^!"
+        },
+        {
+            "name": "Honest",
+            "registration_number": "344GHT"
         }
     ],
     "vehicles": [
@@ -23,6 +27,11 @@
             "registration": "KDK 342H",
             "model": "Toyota",
             "sacco_registration": "2316851%@&351"
+        },
+        {
+            "registration": "KDF 123E",
+            "model": "Nissan",
+            "sacco_registration": "344GHT"
         }
     ],
     "remittances": [
@@ -32,6 +41,13 @@
             "description": "Excess",
             "expected_amount": 3000.0,
             "vehicle_registration": "KDK 345Z"
+        },
+        {
+            "date": "2026-12-13",
+            "amount": 20000.0,
+            "description": "Pretty bad day",
+            "expected_amount": 50000.0,
+            "vehicle_registration": "KDF 123E"
         }
     ],
     "expenses": [
@@ -41,12 +57,23 @@
             "description": "Brake fixed",
             "category": "Brake failure",
             "payment_method": "M-Pesa"
+        },
+        {
+            "date": "2026-12-13",
+            "amount": 35000.0,
+            "description": "Brakes and engine check",
+            "category": "Repairs",
+            "payment_method": "Bank Transfer"
         }
     ],
     "failure_types": [
         {
             "name": "Brake Failure",
             "description": "Front right brake disc damage"
+        },
+        {
+            "name": "Brake",
+            "description": "Front right wheen disc got in contact with HCL"
         }
     ],
     "maintenance_records": [
@@ -56,6 +83,13 @@
             "date": "2025-12-14",
             "cost": 50000.0,
             "description": "Brake failure on the front left"
+        },
+        {
+            "vehicle_registration": "KDK 342H",
+            "failure_type": "Brake",
+            "date": "2025-10-14",
+            "cost": 35000.0,
+            "description": "All brakes were serviced"
         }
     ]
 }

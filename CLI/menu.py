@@ -267,3 +267,61 @@ def view_failure_types(failure_types):
         print(f"Maintenance records: {len(failure.maintenance_records)}")
 
 
+def register_maintenance_record(data):
+    from maintenance_record import MaintenanceRecord
+
+    vehicles = []
+
+    for sacco in data["saccos"]:
+        vehicles.extend(sacco.vehicles)
+
+    if not vehicles:
+        print("No vehicles registered.")
+        return
+
+    if not data["failure_types"]:
+        print("No failure types registered.")
+        return
+
+    print("\nSelect Vehicle:")
+
+    for index, vehicle in enumerate(vehicles, start=1):
+        print(f"{index}. {vehicle.registration}")
+
+    try:
+        vehicle_choice = int(input("Choose vehicle: ")) - 1
+        vehicle = vehicles[vehicle_choice]
+
+        print("\nSelect Failure Type:")
+
+        for index, failure in enumerate(data["failure_types"], start=1):
+            print(f"{index}. {failure.name}")
+
+        failure_choice = int(input("Choose failure type: ")) - 1
+        failure_type = data["failure_types"][failure_choice]
+
+        date = input("Date: ")
+        cost = float(input("Maintenance cost: "))
+        description = input("Description: ")
+
+        record = MaintenanceRecord(
+            vehicle, failure_type, date, cost, description
+        )
+
+        data["maintenance_records"].append(record)
+        save_data(data)
+
+        print("Maintenance record registered successfully.")
+
+    except (ValueError, IndexError):
+        print("Invalid input. Please try again.")
+
+
+def view_maintenance_records(records):
+    if not records:
+        print("No maintenance records found.")
+        return
+
+    for record in records:
+        record.display_details()
+        print("-" * 30)
