@@ -27,11 +27,6 @@ class MaintenanceRecord:
 
         self.__cost = new_cost
 
-        # #connecting a record to its vehicle
-        # vehicle.maintenance_records.append(self)
-        # #record to its failure type
-        # failure_type.maintenance_records.append(self)
-
     def display_details(self):
         print(f"Vehicle: {self.vehicle.registration}")
         print(f"Failure: {self.failure_type.name}")
