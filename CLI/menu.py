@@ -169,3 +169,54 @@ def view_remittances(remittances):
     for remittance in remittances:
         print("------------------------")
         remittance.display_details()
+
+def register_expense(data):
+    print("\n--- REGISTER EXPENSE ---")
+
+    try:
+        date = input("Enter date (YYYY-MM-DD): ").strip()
+        if not date:
+            raise ValueError("Date cannot be empty.")
+
+        amount = float(input("Enter amount: "))
+
+        description = input("Enter description: ").strip()
+        category = input("Enter expense category: ").strip()
+        payment_method = input("Enter payment method: ").strip()
+
+        if not description:
+            raise ValueError("Description cannot be empty.")
+
+        if not category:
+            raise ValueError("Category cannot be empty.")
+
+        if not payment_method:
+            raise ValueError("Payment method cannot be empty.")
+
+        expense = Expense(
+            date,
+            amount,
+            description,
+            category,
+            payment_method
+        )
+
+        data["expenses"].append(expense)
+        save_data(data)
+
+        print("\nExpense registered successfully.")
+
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+
+
+def view_expenses(expenses):
+    print("\n--- REGISTERED EXPENSES ---")
+
+    if not expenses:
+        print("No expenses recorded.")
+        return
+
+    for expense in expenses:
+        print("------------------------")
+        expense.display_details()

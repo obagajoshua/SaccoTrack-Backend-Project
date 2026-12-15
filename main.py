@@ -7,6 +7,7 @@ from CLI.menu import (
 import os
 from persistence.json_storage import load_data, save_data
 from CLI.menu import register_remittance, view_remittances
+from CLI.menu import register_expense, view_expenses
 
 
 #load all saved data
@@ -21,7 +22,9 @@ while True:
     print("4. View Vehicles")
     print("5. Record remittance")
     print("6. View remittances")
-    print("7. Exit")
+    print("7. Register expenses")
+    print("8. View expenses")
+    print("9. Exit")
 
     choice = input("\nChoose an option: ").strip()
 
@@ -54,10 +57,18 @@ while True:
         view_remittances(data["remittances"])
         input("\nPress Enter to return to menu...")
 
-    
-
-
     elif choice == "7":
+        os.system("clear")
+        register_expense(data)
+        input("\nPress Enter to return to menu...")
+
+    elif choice == "8":
+        os.system("clear")
+        view_expenses(data["expenses"])
+        input("\nPress Enter to return to menu...")
+
+
+    elif choice == "9":
         save_data(data)
         print("Thank you for using SaccoTrack.")
         break

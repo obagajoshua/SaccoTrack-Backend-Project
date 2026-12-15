@@ -34,7 +34,15 @@
             "vehicle_registration": "KDK 345Z"
         }
     ],
-    "expenses": [],
+    "expenses": [
+        {
+            "date": "2026-12-14",
+            "amount": 40000.0,
+            "description": "Brake fixed",
+            "category": "Brake failure",
+            "payment_method": "M-Pesa"
+        }
+    ],
     "failure_types": [],
     "maintenance_records": []
 }
