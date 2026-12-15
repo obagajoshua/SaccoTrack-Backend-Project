@@ -3,6 +3,7 @@ from persistence.json_storage import save_data
 from vehicle import Vehicle
 from remittance import Remittance
 from persistence.json_storage import save_data
+from expense import Expense
 
 
 def register_sacco(data):
