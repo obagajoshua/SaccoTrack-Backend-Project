@@ -43,6 +43,11 @@
             "payment_method": "M-Pesa"
         }
     ],
-    "failure_types": [],
+    "failure_types": [
+        {
+            "name": "Brake Failure",
+            "description": "Front right brake disc damage"
+        }
+    ],
     "maintenance_records": []
 }

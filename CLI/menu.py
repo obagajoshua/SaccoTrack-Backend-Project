@@ -5,6 +5,7 @@ from remittance import Remittance
 from persistence.json_storage import save_data
 from expense import Expense
 from failure_type import FailureType
+from maintenance_record import MaintenanceRecord
 
 
 def register_sacco(data):
@@ -263,3 +264,92 @@ def view_failure_types(failure_types):
         print(f"Failure: {failure.name}")
         print(f"Description: {failure.description}")
         print(f"Maintenance records: {len(failure.maintenance_records)}")
+
+
+def register_maintenance_record(data):
+    print("\n--- REGISTER MAINTENANCE RECORD ---")
+
+    # Collect all registered vehicles
+    vehicles = []
+
+    for sacco in data["saccos"]:
+        for vehicle in sacco.vehicles:
+            vehicles.append(vehicle)
+
+    if not vehicles:
+        print("No vehicles registered.")
+        return
+
+    if not data["failure_types"]:
+        print("No failure types registered. Register a failure type first.")
+        return
+
+    # Select vehicle
+    print("\n--- SELECT VEHICLE ---")
+
+    for index, vehicle in enumerate(vehicles, start=1):
+        print(f"{index}. {vehicle.registration}")
+
+    try:
+        vehicle_choice = int(input("\nChoose vehicle: "))
+
+        if vehicle_choice < 1 or vehicle_choice > len(vehicles):
+            raise ValueError("Invalid vehicle selection.")
+
+        selected_vehicle = vehicles[vehicle_choice - 1]
+
+        # Select failure type
+        print("\n--- SELECT FAILURE TYPE ---")
+
+        for index, failure in enumerate(data["failure_types"], start=1):
+            print(f"{index}. {failure.name}")
+
+        failure_choice = int(input("\nChoose failure type: "))
+
+        if failure_choice < 1 or failure_choice > len(data["failure_types"]):
+            raise ValueError("Invalid failure type selection.")
+
+        selected_failure = data["failure_types"][failure_choice - 1]
+
+        # Collect maintenance details
+        date = input("Enter maintenance date (YYYY-MM-DD): ").strip()
+        cost = float(input("Enter maintenance cost: "))
+        description = input("Enter description: ").strip()
+
+        if not date:
+            raise ValueError("Date cannot be empty.")
+
+        if not description:
+            raise ValueError("Description cannot be empty.")
+
+        # Create and connect the maintenance record
+        record = MaintenanceRecord(
+            selected_vehicle,
+            selected_failure,
+            date,
+            cost,
+            description
+        )
+
+        data["maintenance_records"].append(record)
+
+        save_data(data)
+
+        print("\nMaintenance record registered successfully.")
+        print(f"Vehicle: {selected_vehicle.registration}")
+        print(f"Failure: {selected_failure.name}")
+
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+
+
+def view_maintenance_records(records):
+    print("\n--- MAINTENANCE RECORDS ---")
+
+    if not records:
+        print("No maintenance records found.")
+        return
+
+    for record in records:
+        print("------------------------")
+        record.display_details()
