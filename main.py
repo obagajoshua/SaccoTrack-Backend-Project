@@ -2,7 +2,12 @@ from CLI.menu import register_sacco, view_saccos, register_vehicle, view_vehicle
 from persistence.json_storage import load_data, save_data
 
 
-saccos = load_data() # loads saved saccos
+data = load_data() # loads saved saccos
+saccos = data["saccos"]
+remittances = data["remittances"]
+expenses = data["expenses"]
+failure_types = data["failure_types"]
+maintenance_records = data["maintenance_records"]
 
 while True:
     print("\n---SACCOTRACK MANAGEMENT SYSTEM----")
@@ -14,10 +19,10 @@ while True:
     choice = input("\nChoose an option: ").strip()
 
     if choice == "1":
-        register_sacco(saccos)
+        register_sacco(data)
 
     elif choice == "2":
-        view_saccos(saccos)
+        view_saccos(data["saccos"])
 
     elif choice == "3":
         register_vehicle(saccos)
@@ -26,7 +31,7 @@ while True:
         view_vehicles(saccos)
 
     elif choice == "5":
-        save_data(saccos)
+        save_data(data)
         print("Thank you for using SaccoTrack.")
         break
 

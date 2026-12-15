@@ -98,15 +98,15 @@ def load_data():
         "maintenance_records": []
     }
 
-    # Rebuild SACCOs
-    for item in saved_data["saccos"]:
+    
+    for item in saved_data.get("saccos", []):
         sacco = Sacco(item["name"], item["registration_number"])
         data["saccos"].append(sacco)
 
     # Rebuild vehicles and reconnect them to SACCOs
     vehicles = {}
 
-    for item in saved_data["vehicles"]:
+    for item in saved_data.get("vehicles", []):
         vehicle = Vehicle(item["registration"], item["model"], None)
 
         for sacco in data["saccos"]:
@@ -119,13 +119,13 @@ def load_data():
     # Rebuild failure types
     failures = {}
 
-    for item in saved_data["failure_types"]:
+    for item in saved_data.get("failure_types", []):
         failure = FailureType(item["name"], item["description"])
         data["failure_types"].append(failure)
         failures[failure.name] = failure
 
     # Rebuild remittances
-    for item in saved_data["remittances"]:
+    for item in saved_data.get("remittances", []):
         vehicle = vehicles[item["vehicle_registration"]]
 
         remittance = Remittance(
@@ -139,7 +139,7 @@ def load_data():
         data["remittances"].append(remittance)
 
     # Rebuild expenses
-    for item in saved_data["expenses"]:
+    for item in saved_data.get("expenses", []):
         expense = Expense(
             item["date"],
             item["amount"],
@@ -151,7 +151,7 @@ def load_data():
         data["expenses"].append(expense)
 
     # Rebuild maintenance records
-    for item in saved_data["maintenance_records"]:
+    for item in saved_data.get("maintenance_records", []):
         vehicle = vehicles[item["vehicle_registration"]]
         failure = failures[item["failure_type"]]
 

@@ -3,7 +3,7 @@ from persistence.json_storage import save_data
 from vehicle import Vehicle
 
 
-def register_sacco(saccos):
+def register_sacco(data):
     print("\n--- SACCO REGISTRATION ---")
 
     name = input("Enter SACCO name: ").strip()
@@ -13,15 +13,15 @@ def register_sacco(saccos):
         print("All fields are required.")
         return
 
-    for sacco in saccos:
+    for sacco in data["saccos"]:
         if sacco.registration_number == registration_number:
             print("This SACCO is already registered.")
             return
 
     new_sacco = Sacco(name, registration_number)
-    saccos.append(new_sacco)
+    data["saccos"].append(new_sacco)
 
-    save_data(saccos)
+    save_data(data)
     print("SACCO registered successfully!")
 
 
