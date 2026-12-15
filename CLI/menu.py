@@ -1,5 +1,6 @@
 from sacco import Sacco
 from persistence.json_storage import save_data
+from vehicle import Vehicle
 
 
 def register_sacco(saccos):
@@ -34,3 +35,65 @@ def view_saccos(saccos):
     for sacco in saccos:
         sacco.display_details()
         print("------------------------")
+
+def register_vehicle(saccos):
+    print("\n--- VEHICLE REGISTRATION ---")
+
+    if not saccos:
+        print("Register a SACCO first.")
+        return
+
+    registration = input("Enter vehicle registration: ").strip()
+    model = input("Enter vehicle model: ").strip()
+
+    if not registration or not model:
+        print("All fields are required.")
+        return
+
+    # Check whether the registration already exists
+    for sacco in saccos:
+        for vehicle in sacco.vehicles:
+            if vehicle.registration.upper() == registration.upper():
+                print("This vehicle is already registered.")
+                return
+
+    print("\nAvailable SACCOs:")
+
+    for index, sacco in enumerate(saccos, start=1):
+        print(f"{index}. {sacco.name}")
+
+    try:
+        choice = int(input("Choose SACCO number: "))
+
+        if choice < 1 or choice > len(saccos):
+            print("Invalid SACCO selection.")
+            return
+
+        selected_sacco = saccos[choice - 1]
+
+        new_vehicle = Vehicle(registration, model, None)
+
+        selected_sacco.add_vehicle(new_vehicle)
+
+        save_data(saccos)
+
+        print("Vehicle registered successfully!")
+
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+
+
+def view_vehicles(saccos):
+    print("\n--- REGISTERED VEHICLES ---")
+
+    found = False
+
+    for sacco in saccos:
+        for vehicle in sacco.vehicles:
+            found = True
+            print(f"SACCO: {sacco.name}")
+            vehicle.display_details()
+            print("------------------------")
+
+    if not found:
+        print("No vehicles registered yet.")

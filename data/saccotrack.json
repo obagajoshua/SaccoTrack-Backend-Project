@@ -13,5 +13,11 @@
             "registration_number": "3741265815766%&^$#!@&$#^!"
         }
     ],
-    "vehicles": []
+    "vehicles": [
+        {
+            "registration": "KDK 342H",
+            "model": "Toyota",
+            "sacco_registration": "2316851%@&351"
+        }
+    ]
 }
