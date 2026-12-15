@@ -11,6 +11,10 @@ class MaintenanceRecord:
         self.date = date
         self.cost = cost
         self.description = description
+        
+                #connecting maintenance records to vehicle and failure types
+        vehicle.maintenance_records.append(self)   
+        failure_type.maintenance_records.append(self)
 
     @property
     def cost(self):
