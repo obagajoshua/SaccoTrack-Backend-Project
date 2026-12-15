@@ -66,6 +66,11 @@ record1 = MaintenanceRecord(
     "Brake pads replaced"
 )
 
+print("---encapsulation test---")
+print("Original cost:", record1.cost)
+record1.cost = 8000
+print("Updated cost:", record1.cost)
+record1.cost = 5000
 record2 = MaintenanceRecord(
     vehicle2,
     brake_failure,
@@ -73,6 +78,10 @@ record2 = MaintenanceRecord(
     7000,
     "Brake system repaired"
 )
+print("---Relationships tests")
+print("Brake failure incidents:", len(brake_failure.maintenance_records))
+print("Vehicle 1 maintenance records:", len(vehicle1.maintenance_records))
+print("Vehicle 2 maintenance records:", len(vehicle2.maintenance_records))
 
 record3 = MaintenanceRecord(
     vehicle1,
