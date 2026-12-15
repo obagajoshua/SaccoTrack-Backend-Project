@@ -1,14 +1,8 @@
-from CLI.menu import (
-    register_sacco,
-    view_saccos,
-    register_vehicle,
-    view_vehicles
-)
-
+from CLI.menu import register_sacco, view_saccos, register_vehicle, view_vehicles
 from persistence.json_storage import load_data, save_data
 
 
-saccos = load_data()
+saccos = load_data() # loads saved saccos
 
 while True:
     print("\n---SACCOTRACK MANAGEMENT SYSTEM----")
@@ -17,7 +11,6 @@ while True:
     print("3. Register Vehicle")
     print("4. View Vehicles")
     print("5. Exit")
-
     choice = input("\nChoose an option: ").strip()
 
     if choice == "1":
