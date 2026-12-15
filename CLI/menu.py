@@ -1,6 +1,8 @@
 from sacco import Sacco
 from persistence.json_storage import save_data
 from vehicle import Vehicle
+from remittance import Remittance
+from persistence.json_storage import save_data
 
 
 def register_sacco(data):
@@ -100,3 +102,5 @@ def view_vehicles(saccos):
 
     if not found:
         print("No vehicles registered yet.")
+
+
