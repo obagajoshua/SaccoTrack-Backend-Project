@@ -19,8 +19,8 @@ Relationships:
                     vehicles. MaintenanceRecord connects the two
   
   3. Inheritance : Remittance and Expense inherit common attributes and methods from FinancialRecord which are:
-                                                                                                               date
-                                                                                                               amount
+                                                                                                               date,
+                                                                                                               amount, &
                                                                                                                description
                    The common method is:
                                          display_details()
