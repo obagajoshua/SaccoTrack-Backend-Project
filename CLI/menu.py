@@ -33,8 +33,10 @@ def view_saccos(saccos):
         return
 
     for sacco in saccos:
-        sacco.display_details()
         print("------------------------")
+        print(f"SACCO Name: {sacco.name}")
+        print(f"Registration Number: {sacco.registration_number}")
+        print(f"Number of Vehicles: {len(sacco.vehicles)}")
 
 def register_vehicle(saccos):
     print("\n--- VEHICLE REGISTRATION ---")
@@ -91,9 +93,10 @@ def view_vehicles(saccos):
     for sacco in saccos:
         for vehicle in sacco.vehicles:
             found = True
-            print(f"SACCO: {sacco.name}")
-            vehicle.display_details()
             print("------------------------")
+            print(f"Registration: {vehicle.registration}")
+            print(f"Model: {vehicle.model}")
+            print(f"SACCO: {sacco.name}")
 
     if not found:
         print("No vehicles registered yet.")

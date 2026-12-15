@@ -11,14 +11,14 @@ from persistence.json_storage import load_data, save_data
 saccos = load_data()
 
 while True:
-    print("\n===== SACCOTRACK MANAGEMENT SYSTEM =====")
+    print("\n---SACCOTRACK MANAGEMENT SYSTEM----")
     print("1. Register SACCO")
     print("2. View SACCOs")
     print("3. Register Vehicle")
     print("4. View Vehicles")
     print("5. Exit")
 
-    choice = input("Choose an option: ").strip()
+    choice = input("\nChoose an option: ").strip()
 
     if choice == "1":
         register_sacco(saccos)
@@ -39,3 +39,4 @@ while True:
 
     else:
         print("Invalid choice. Try again.")
+

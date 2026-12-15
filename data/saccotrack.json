@@ -15,6 +15,11 @@
     ],
     "vehicles": [
         {
+            "registration": "KDK 345Z",
+            "model": "Nissan",
+            "sacco_registration": "@#@%&!tyt%!@335"
+        },
+        {
             "registration": "KDK 342H",
             "model": "Toyota",
             "sacco_registration": "2316851%@&351"
