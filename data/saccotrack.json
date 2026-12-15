@@ -1,3 +1,12 @@
 {
-    "saccos":[]
+    "saccos": [
+        {
+            "name": "SuperMetro",
+            "registration_number": "@#@%&!tyt%!@335"
+        },
+        {
+            "name": "Super Metro",
+            "registration_number": "2316851%@&351"
+        }
+    ]
 }

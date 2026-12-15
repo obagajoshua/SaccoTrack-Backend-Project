@@ -7,7 +7,7 @@ saccos = load_data()
 
 
 while True:
-    print("\nSACOTRACK MANAGEMENT SYSTEM")
+    print("\n---SACOTRACK MANAGEMENT SYSTEM---")
     print("1. Register SACCO")
     print("2. View SACCOs")
     print("3. Exit")

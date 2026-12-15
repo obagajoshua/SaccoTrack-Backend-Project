@@ -23,7 +23,7 @@ class Sacco:
 
     def display_details(self):
         print(f"SACCO: {self.name}")
-        print(f"Registration/Plate Number: {self.registration_number}")
+        print(f"Registration: {self.registration_number}")
         print(f"Number of vehicles: {len(self.vehicles)}")
 
         for vehicle in self.vehicles:
