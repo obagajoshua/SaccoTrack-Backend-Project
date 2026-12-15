@@ -18,5 +18,10 @@ Relationships:
   2. Many-to-Many : Vehicles can experience multiple failure types, and each failure type can affect multiple
                     vehicles. MaintenanceRecord connects the two
   
-  3. Inheritance : Remittance and Expense inherit common attributes and methods from FinancialRecord
+  3. Inheritance : Remittance and Expense inherit common attributes and methods from FinancialRecord which are:
+                                                                                                               date
+                                                                                                               amount
+                                                                                                               description
+                   The common method is:
+                                         display_details()
   4. Encapsulation : class attributes are managed through validation methods and properties
