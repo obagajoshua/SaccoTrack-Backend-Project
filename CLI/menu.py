@@ -103,4 +103,68 @@ def view_vehicles(saccos):
     if not found:
         print("No vehicles registered yet.")
 
+def register_remittance(data):
+    vehicles = []
 
+    #collects vehicles from all registered SACCOs
+    for sacco in data["saccos"]:
+        for vehicle in sacco.vehicles:
+            vehicles.append(vehicle)
+
+    if not vehicles:
+        print("No vehicles registered. Register a vehicle first.")
+        return
+
+    print("\n--- SELECT VEHICLE ---")
+
+    for index, vehicle in enumerate(vehicles, start=1):
+        print(f"{index}. {vehicle.registration} - {vehicle.model}")
+
+    try:
+        choice = int(input("\nChoose vehicle: "))
+
+        if choice < 1 or choice > len(vehicles):
+            print("Invalid vehicle selection.")
+            return
+
+        selected_vehicle = vehicles[choice - 1]
+
+        date = input("Enter date (e.g. 2026-12-15): ").strip()
+        if not date:
+            raise ValueError("Date cannot be empty.")
+
+        expected = float(input("Expected amount: "))
+        actual = float(input("Actual amount: "))
+        description = input("Description: ").strip()
+
+        if not description:
+            raise ValueError("Description cannot be empty.")
+
+        remittance = Remittance(
+            date,
+            actual,
+            description,
+            expected,
+            selected_vehicle
+        )
+
+        data["remittances"].append(remittance)
+        save_data(data)
+
+        print("\nRemittance registered successfully.")
+        print(f"Shortfall: KSh {remittance.calculate_shortfall():,.2f}")
+
+    except ValueError as error:
+        print(f"Invalid input: {error}")
+
+
+def view_remittances(remittances):
+    print("\n--- REGISTERED REMITTANCES ---")
+
+    if not remittances:
+        print("No remittances recorded.")
+        return
+
+    for remittance in remittances:
+        print("------------------------")
+        remittance.display_details()
