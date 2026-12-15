@@ -4,7 +4,9 @@ from CLI.menu import (
     register_vehicle,
     view_vehicles,
     register_failure_type,
-    view_failure_types
+    view_failure_types,
+    register_maintenance_record,
+    view_maintenance_records
 )
 import os
 from persistence.json_storage import load_data, save_data
@@ -29,7 +31,9 @@ while True:
     print("8. View expenses")
     print("9. Register Failure Type")
     print("10. View Failure Types")
-    print("11. Exit")
+    print("11. Register maintenance record")
+    print("12. View maintenance records")
+    print("13. Exit")
 
     choice = input("\nChoose an option: ").strip()
 
@@ -82,8 +86,18 @@ while True:
         register_failure_types(data["failure_types"])
         input("\nPress Enter to return to menu...")
 
-
     elif choice == "11":
+        os.system("clear")
+        register_maintenance_record(data)
+        input("\nPress Enter to return to menu...")
+
+    elif choice == "12":
+        os.system("clear")
+        register_maintenance_records(data["maintenance_records"])
+        input("\nPress Enter to return to menu...")
+
+
+    elif choice == "13":
         save_data(data)
         print("Thank you for using SaccoTrack.")
         break

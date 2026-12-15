@@ -49,5 +49,13 @@
             "description": "Front right brake disc damage"
         }
     ],
-    "maintenance_records": []
+    "maintenance_records": [
+        {
+            "vehicle_registration": "KDK 342H",
+            "failure_type": "Brake Failure",
+            "date": "2025-12-14",
+            "cost": 50000.0,
+            "description": "Brake failure on the front left"
+        }
+    ]
 }
