@@ -15,6 +15,10 @@
         {
             "name": "Honest",
             "registration_number": "344GHT"
+        },
+        {
+            "name": "Smartline",
+            "registration_number": "RT$%34"
         }
     ],
     "vehicles": [
@@ -32,6 +36,11 @@
             "registration": "KDF 123E",
             "model": "Nissan",
             "sacco_registration": "344GHT"
+        },
+        {
+            "registration": "KDK 324J",
+            "model": "Toyota",
+            "sacco_registration": "RT$%34"
         }
     ],
     "remittances": [
@@ -74,6 +83,10 @@
         {
             "name": "Brake",
             "description": "Front right wheen disc got in contact with HCL"
+        },
+        {
+            "name": "Engine Failure",
+            "description": "Low engine oil"
         }
     ],
     "maintenance_records": [
